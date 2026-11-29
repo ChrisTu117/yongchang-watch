@@ -76,8 +76,8 @@ def asset_files():
 
 
 def c2():
-    if "Attribution 4.0 International" not in read("LICENSE-ASSETS"):
-        return False, "LICENSE-ASSETS 不是 CC BY 4.0 全文"
+    if "Attribution 4.0 International" not in read("LICENSES/CC-BY-4.0.txt"):
+        return False, "LICENSES/CC-BY-4.0.txt 不是 CC BY 4.0 全文"
     manifest = read("ASSETS.md")
     sfx = [f for f in asset_files() if f.startswith("assets/sfx/")]
     missing = [f for f in sfx if f"`{f}`" not in manifest]
@@ -264,6 +264,7 @@ CLAIMS = {
     "C16": ("规则与地图：四门、四水门、十二敌台、东门瓮城；民力只来自百姓和屯田", lambda: unit_file_ok("test_world")),
     "C17": ("中文说明里的数值与代码一致", c17),
     "C18": ("在 Dora SSR 1.10 Linux 版实际运行：载入、鼠标键盘操作、菜单退出，日志无报错", c18),
+    "C19": ("按参赛手册第三章整理仓库，提交页能识别为 LÖVE2D 已适配 Dora SSR，资产许可只有 CC BY 4.0", lambda: status("osgj_repo")),
     "M1": ("Windows 10/11 真机运行", manual("M1")),
     "M2": ("Windows 上的 Dora SSR 1.10 运行", manual("M2")),
     "M3": ("演示视频不超过 5 分钟，B 站带「2026 开源游戏开发大赛」标签", manual("M3")),

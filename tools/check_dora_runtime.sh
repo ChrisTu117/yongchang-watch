@@ -47,6 +47,8 @@ click() { read -r X Y < <(to "$1" "$2"); xdotool mousemove "$X" "$Y"; pause 0.2;
 move() { read -r X Y < <(to "$1" "$2"); xdotool mousemove "$X" "$Y"; }
 waitlog() { # waitlog <文本> <秒>
   for _ in $(seq 1 "$2"); do dora log -n 300 | grep -q -- "$1" && return 0; pause 1; done; return 1; }
+waitcount() { # waitcount <文本> <至少几次> <秒>：日志写入有延迟，点完按钮后要等一会儿再数
+  for _ in $(seq 1 "$3"); do [ "$(dora log -n 300 | grep -c -- "$1")" -ge "$2" ] && return 0; pause 1; done; return 1; }
 
 dora run -p "$REPO" >/dev/null
 ok "Dora 载入根目录 main.lua（LoveNode）" 'waitlog "resolved boot: main.lua" 15'
@@ -67,7 +69,7 @@ ok "教学 3：点击西门迎入百姓" 'waitlog "tutorial step 4" 60'
 shot 03-tutorial-done
 xdotool key Escape; pause 0.8; shot 04-menu
 click 480 290
-ok "Esc 菜单“返回标题”" '[ "$(dora log -n 300 | grep -c "scene: title")" -ge 2 ]'
+ok "Esc 菜单“返回标题”" 'waitcount "scene: title" 2 10'
 click 480 420
 pause 2; shot 05-quit
 LOG="$(dora log -n 400)"

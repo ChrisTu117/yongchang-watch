@@ -51,7 +51,7 @@ def main():
     if os.path.exists(love):
         names = zipfile.ZipFile(love).namelist()
         for n in ["main.lua", "conf.lua", "assets/fonts/ycw-serif.ttf", "assets/sfx/music_night.ogg", "LICENSE",
-                  "LICENSE-ASSETS", "src/sim/world.lua"]:
+                  "LICENSES/CC-BY-4.0.txt", "src/sim/world.lua"]:
             need(n in names, f".love 缺 {n}", problems)
         need(not any(n.startswith(("tests/", "tools/")) for n in names), ".love 里不该有测试和工具", problems)
 
@@ -60,7 +60,7 @@ def main():
     if os.path.exists(win):
         z = zipfile.ZipFile(win)
         names = [n.split("/", 1)[1] for n in z.namelist() if "/" in n and not n.endswith("/")]
-        for n in DLLS + ["YongchangWatch.exe", "README.txt", "LICENSE", "LICENSE-ASSETS", "FONT-OFL.txt",
+        for n in DLLS + ["YongchangWatch.exe", "README.txt", "LICENSE", "LICENSES/CC-BY-4.0.txt", "FONT-OFL.txt",
                          "LOVE-license.txt"]:
             need(n in names, f"Windows 包缺 {n}", problems)
         exe = z.read("YongchangWatch-win64/YongchangWatch.exe")
@@ -95,7 +95,7 @@ def main():
     need(os.path.exists(dora), "缺少 Dora 包", problems)
     if os.path.exists(dora):
         names = zipfile.ZipFile(dora).namelist()
-        for n in ["init.lua", "main.lua", "conf.lua", "README.md", "LICENSE", "LICENSE-ASSETS"]:
+        for n in ["init.lua", "main.lua", "conf.lua", "README.md", "LICENSE", "LICENSES/CC-BY-4.0.txt", ".dora/repo.json"]:
             need("YongchangWatch/" + n in names, f"Dora 包缺 {n}", problems)
     for p in problems:
         print("FAIL", p)

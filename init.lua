@@ -4,6 +4,8 @@
 -- 并按 Dora 官方 love-game-development 指南用 2D 摄像机做等比适配（游戏内不再重复缩放），
 -- 同时给 Dora 的底部工具栏留出位置。
 -- 本文件只用 Dora 接口，游戏代码只用 love.* 接口，两边互不引用。
+-- LoveNode 显式写成 Dora.LoveNode：大赛官网提交页按这种写法识别“LÖVE2D 已适配 Dora SSR”（参赛手册附录 A）。
+local LoveNode <const> = Dora.LoveNode
 local _ENV = Dora
 
 local game = LoveNode("main.lua")

@@ -17,7 +17,7 @@ NAME="YongchangWatch-$VERSION"
 rm -rf "$OUT/stage" && mkdir -p "$OUT/stage"
 
 # 运行需要的文件（不含测试和工具）
-GAME_FILES=(main.lua conf.lua src assets LICENSE LICENSE-ASSETS ASSETS.md)
+GAME_FILES=(main.lua conf.lua src assets LICENSE LICENSES ASSETS.md)
 
 # 1) .love
 rm -f "$OUT/$NAME.love"
@@ -40,7 +40,7 @@ EOF
   cat "$W/love.exe" "$OUT/$NAME.love" > "$W/YongchangWatch.exe"
   rm -f "$W/love.exe" "$W/lovec.exe" "$W/readme.txt" "$W/changes.txt" "$W/love.ico"
   mv "$W/license.txt" "$W/LOVE-license.txt"
-  cp LICENSE LICENSE-ASSETS ASSETS.md "$W/"
+  cp -r LICENSE LICENSES ASSETS.md "$W/"
   cp assets/fonts/OFL.txt "$W/FONT-OFL.txt"
   # Windows 记事本友好的 UTF-8（带 BOM）+ CRLF
   python3 - "$W/README.txt" <<'EOF'
@@ -54,7 +54,7 @@ text = """永昌守望（Yongchang Watch）Windows 版
 操作：移动鼠标照亮黑暗；左键点敌台安排守城单位，点城门开关；
       1/2/3 切换弓手、鸟铳、烽火；F 放孔明灯；空格暂停；Esc 菜单（可退出）；M 静音。
 
-授权：游戏代码 AGPL-3.0（LICENSE）；美术与音效 CC BY 4.0（LICENSE-ASSETS、ASSETS.md）；
+授权：游戏代码 AGPL-3.0（LICENSE）；美术与音效 CC BY 4.0（LICENSES/CC-BY-4.0.txt、ASSETS.md）；
       字体 SIL OFL 1.1（FONT-OFL.txt）；LÖVE 运行库 zlib 许可（LOVE-license.txt）。
 源码：见提交表里的 AtomGit 仓库地址。
 """
@@ -70,7 +70,7 @@ fi
 # 3) Dora：项目目录原样（入口 init.lua + 根目录 LÖVE 项目）
 D="$OUT/stage/YongchangWatch"
 mkdir -p "$D"
-cp -r init.lua "${GAME_FILES[@]}" README.md "$D/"
+cp -r init.lua "${GAME_FILES[@]}" README.md .dora "$D/"
 rm -f "$D/src/autotest.lua"
 rm -f "$OUT/$NAME-dora.zip"
 (cd "$OUT/stage" && zip -q -9 -X -r "../$NAME-dora.zip" YongchangWatch)
